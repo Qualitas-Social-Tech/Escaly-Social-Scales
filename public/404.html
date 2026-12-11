@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+    <script>
+      // Extract the path from the URL
+      var path = window.location.pathname;
+
+      // Remove leading slash if present
+      if (path.startsWith('/')) {
+        path = path.substr(1);
+      }
+
+      // Redirect to the root with the hash route
+      window.location.href =
+        window.location.origin + '/#/' + path + window.location.search;
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to the app...</p>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+# Single page app configuration for Netlify (optimized for HashRouter)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = true
+
+# Custom headers for security and CORS
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# If you need to proxy Supabase functions, uncomment and configure:
+# [[redirects]]
+#   from = "/functions/*"
+#   to = "https://your-supabase-project.supabase.co/functions/:splat"
+#   status = 200
+#   force = true
+#   headers = {Access-Control-Allow-Origin = "*"} 
